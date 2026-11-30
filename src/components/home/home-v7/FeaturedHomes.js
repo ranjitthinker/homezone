@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { useState, useEffect } from "react";
 import apiService from "@/utils/api/apiService";
 import { API_URLS } from "@/utils/api/apiUrls";
+import { getPropertyUrl } from "@/utils/seo";
 
 const FeaturedHomes = () => {
   const [galleryItems, setGalleryItems] = useState([]);
@@ -76,6 +77,7 @@ const FeaturedHomes = () => {
               isCommercial,
               location: locationStr,
               slug: detail.slug || basic.slug,
+              href: getPropertyUrl(detail || basic),
               badge: isCommercial ? "Commercial" : "Residential",
             });
           }
@@ -95,6 +97,7 @@ const FeaturedHomes = () => {
                   isCommercial,
                   location: locationStr,
                   slug: detail.slug || basic.slug,
+                  href: getPropertyUrl(detail || basic),
                   badge: isCommercial ? "Commercial" : "Residential",
                 });
               }
@@ -181,7 +184,7 @@ const FeaturedHomes = () => {
           <SwiperSlide key={item.id}>
             <div className="item h-100">
               <Link
-                href={`/property/${item.slug}`}
+                href={item.href || `/properties/${item.isCommercial ? "commercial" : "residential"}/${item.slug}`}
                 className="d-block text-decoration-none h-100"
               >
                 <div

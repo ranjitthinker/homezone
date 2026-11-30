@@ -6,8 +6,8 @@ const MenuWidget = () => {
     {
       title: "Property Categories",
       links: [
-        { label: "Residential Properties", href: "/properties?category=residential" },
-        { label: "Commercial Properties", href: "/properties?category=commercial" },
+        { label: "Residential Properties", href: "/properties/residential" },
+        { label: "Commercial Properties", href: "/properties/commercial" },
         { label: "All Properties", href: "/properties" },
       ],
     },
@@ -16,8 +16,8 @@ const MenuWidget = () => {
       links: [
         { label: "Home", href: "/" },
         { label: "About Us", href: "/about" },
-        { label: "Residential", href: "/properties?category=residential" },
-        { label: "Commercial", href: "/properties?category=commercial" },
+        { label: "Residential", href: "/properties/residential" },
+        { label: "Commercial", href: "/properties/commercial" },
         { label: "Blog & Insights", href: "/blog" },
         { label: "EMI Calculator", href: "/calculator" },
         { label: "Contact Us", href: "/contact" },

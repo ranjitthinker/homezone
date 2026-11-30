@@ -683,7 +683,7 @@ export default function BlogDetails({ id: propId }) {
                   {prevBlog && (
                     <div className="col-md-6 mb20-sm">
                       <div className="pag_prev">
-                        <Link href={`/blogs/${prevBlog.slug || prevBlog.id}`} className="text-decoration-none">
+                        <Link href={`/blog/${prevBlog.slug || prevBlog.id}`} className="text-decoration-none">
                           <span className="fz12 text-muted text-uppercase fw600 d-block mb-1">
                             <i className="fas fa-arrow-left mr5" /> Previous Article
                           </span>
@@ -698,7 +698,7 @@ export default function BlogDetails({ id: propId }) {
                   {nextBlog && (
                     <div className="col-md-6 text-md-end">
                       <div className="pag_next">
-                        <Link href={`/blogs/${nextBlog.slug || nextBlog.id}`} className="text-decoration-none">
+                        <Link href={`/blog/${nextBlog.slug || nextBlog.id}`} className="text-decoration-none">
                           <span className="fz12 text-muted text-uppercase fw600 d-block mb-1">
                             Next Article <i className="fas fa-arrow-right ml5" />
                           </span>

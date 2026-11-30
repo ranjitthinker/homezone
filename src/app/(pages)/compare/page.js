@@ -8,6 +8,10 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Compare Properties || Home Zone Real Estate",
+  description: "Compare residential and commercial properties side by side on Home Zone.",
+  alternates: {
+    canonical: "https://homzzone.com/compare",
+  },
 };
 
 const Compare = () => {

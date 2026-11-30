@@ -7,7 +7,8 @@ import { API_URLS } from '@/utils/api/apiUrls';
 import { useParams } from 'next/navigation';
 
 const PropertyViews = () => {
-  const { slug } = useParams().id;
+  const params = useParams();
+  const slug = params?.slug || params?.id;
    // Debugging log
 
   const [chartData, setChartData] = useState([]);

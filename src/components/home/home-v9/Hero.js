@@ -7,6 +7,7 @@ import Link from 'next/link';
 import apiService from '@/utils/api/apiService';
 import { API_URLS } from '@/utils/api/apiUrls';
 import SelectDropdown from '@/components/home/home-v2/hero/SelectDropdown';
+import { getPropertyUrl } from '@/utils/seo';
 const FALLBACK_IMAGE = '/images/home/home-9.jpg';
 import Image from 'next/image';
 
@@ -261,7 +262,7 @@ const Hero = () => {
                       {suggestions.map((property) => (
                         <Link
                           key={property.id}
-                          href={`/property/${property.slug}`}
+                          href={getPropertyUrl(property)}
                           onClick={() => setShowSuggestions(false)}
                           className="drop-item"
                         >

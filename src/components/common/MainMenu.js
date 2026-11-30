@@ -11,8 +11,14 @@ function MainMenuContent() {
 
   const isHomeActive = pathname === '/';
   const isAboutActive = pathname === '/about';
-  const isResidentialActive = pathname === '/properties' && currentCategory === 'residential';
-  const isCommercialActive = pathname === '/properties' && currentCategory === 'commercial';
+  const isResidentialActive =
+    pathname === '/properties/residential' ||
+    pathname.startsWith('/properties/residential/') ||
+    (pathname === '/properties' && currentCategory === 'residential');
+  const isCommercialActive =
+    pathname === '/properties/commercial' ||
+    pathname.startsWith('/properties/commercial/') ||
+    (pathname === '/properties' && currentCategory === 'commercial');
   const isBlogActive = pathname.startsWith('/blog');
   const isContactActive = pathname === '/contact';
   const isCalculatorActive = pathname === '/calculator';
@@ -37,7 +43,7 @@ function MainMenuContent() {
       <li>
         <Link
           className={isResidentialActive ? 'menuActive' : ''}
-          href="/properties?category=residential"
+          href="/properties/residential"
         >
           Residential
         </Link>
@@ -47,7 +53,7 @@ function MainMenuContent() {
       <li>
         <Link
           className={isCommercialActive ? 'menuActive' : ''}
-          href="/properties?category=commercial"
+          href="/properties/commercial"
         >
           Commercial
         </Link>
@@ -83,8 +89,8 @@ const MainMenu = () => {
       <ul className="ace-responsive-menu d-flex justify-content-center mb-0">
         <li><Link href="/">Home</Link></li>
         <li><Link href="/about">About</Link></li>
-        <li><Link href="/properties?category=residential">Residential</Link></li>
-        <li><Link href="/properties?category=commercial">Commercial</Link></li>
+        <li><Link href="/properties/residential">Residential</Link></li>
+        <li><Link href="/properties/commercial">Commercial</Link></li>
         <li><Link href="/blog">Blog</Link></li>
         <li><Link href="/contact">Contact</Link></li>
         <li><Link href="/calculator">Calculator</Link></li>

@@ -3,11 +3,19 @@ import DefaultHeader from "@/components/common/DefaultHeader";
 import Footer from "@/components/common/default-footer";
 import MobileMenu from "@/components/common/mobile-menu";
 import CallToActions from "@/components/common/CallToActions";
+import { buildPageMetadata, fetchPageSeo, SITE_URL } from "@/utils/seo";
 
-export const metadata = {
-  title: "Home Loan EMI & Stamp Duty Calculator || Home Zone Real Estate",
-  description: "Calculate accurate monthly home loan EMIs, interest breakdown, and Punjab stamp duty/registry charges instantly on Home Zone.",
-};
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+export async function generateMetadata() {
+  const pageData = await fetchPageSeo("calculator");
+  return buildPageMetadata(pageData, {
+    title: "Home Loan EMI & Stamp Duty Calculator || Home Zone Real Estate",
+    description: "Calculate accurate monthly home loan EMIs, interest breakdown, and Punjab stamp duty/registry charges instantly on Home Zone.",
+    canonical: `${SITE_URL}/calculator`,
+  });
+}
 
 export default function Calculator() {
   return (

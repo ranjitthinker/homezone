@@ -46,16 +46,16 @@ function MenuItemsContent() {
     {
       id: 'residential',
       title: 'Residential Properties',
-      href: '/properties?category=residential',
+      href: '/properties/residential',
       icon: 'fas fa-home',
-      isActive: pathname === '/properties' && currentCategory === 'residential',
+      isActive: pathname === '/properties/residential' || pathname.startsWith('/properties/residential/') || (pathname === '/properties' && currentCategory === 'residential'),
     },
     {
       id: 'commercial',
       title: 'Commercial Properties',
-      href: '/properties?category=commercial',
+      href: '/properties/commercial',
       icon: 'fas fa-building',
-      isActive: pathname === '/properties' && currentCategory === 'commercial',
+      isActive: pathname === '/properties/commercial' || pathname.startsWith('/properties/commercial/') || (pathname === '/properties' && currentCategory === 'commercial'),
     },
     {
       id: 'blog',
@@ -139,11 +139,11 @@ function MenuItemsContent() {
         </p>
         <div className="px-4 d-flex flex-wrap gap-2">
           {propertyTypes.map((pt, idx) => {
-            const isCatActive = currentCategory === pt.category;
+            const isCatActive = pathname === `/properties/${pt.category}` || currentCategory === pt.category;
             return (
               <Link
                 key={idx}
-                href={`/properties?category=${encodeURIComponent(pt.category)}`}
+                href={`/properties/${encodeURIComponent(pt.category)}`}
                 data-bs-dismiss="offcanvas"
                 onClick={handleLinkClick}
                 className={`badge px-3 py-2 rounded-pill fz12 transition text-decoration-none ${

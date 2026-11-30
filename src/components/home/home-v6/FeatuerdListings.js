@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import apiService from '@/utils/api/apiService';
 import { API_URLS } from '@/utils/api/apiUrls';
 import { toast } from 'react-hot-toast';
+import { getPropertyUrl } from '@/utils/seo';
 
 const FeaturedListings = () => {
   const router = useRouter();
@@ -16,11 +17,11 @@ const FeaturedListings = () => {
   const [loading, setLoading] = useState(true);
   const [favorites, setFavorites] = useState({});
 
-  const handleCardClick = (e, slug) => {
+  const handleCardClick = (e, property) => {
     if (e.target.closest('button, a, input, select, textarea, .icons')) {
       return;
     }
-    router.push(`/property/${slug}`);
+    router.push(getPropertyUrl(property));
   };
 
   useEffect(() => {
@@ -98,10 +99,10 @@ const FeaturedListings = () => {
                 <div
                   className="listing-style1"
                   style={{ cursor: 'pointer', transition: 'transform 0.25s ease, box-shadow 0.25s ease' }}
-                  onClick={(e) => handleCardClick(e, listing.slug)}
+                  onClick={(e) => handleCardClick(e, listing)}
                 >
                   <div className="list-thumb">
-                    <Link href={`/property/${listing.slug}`} className="d-block w-100 h-100">
+                    <Link href={getPropertyUrl(listing)} className="d-block w-100 h-100">
                       <Image
                         width={382}
                         height={248}
@@ -132,7 +133,7 @@ const FeaturedListings = () => {
 
                   <div className="list-content">
                     <h6 className="list-title">
-                      <Link href={`/property/${listing.slug}`}>{listing.title}</Link>
+                      <Link href={getPropertyUrl(listing)}>{listing.title}</Link>
                     </h6>
                     <p className="list-text">{listing.location?.address || 'Patiala, Punjab'}</p>
 
@@ -182,14 +183,14 @@ const FeaturedListings = () => {
                       </span>
                       <div className="icons d-flex align-items-center gap-2">
                         <Link
-                          href={`/property/${listing.slug}`}
+                          href={getPropertyUrl(listing)}
                           title="View Property"
                           className="text-dark"
                         >
                           <span className="flaticon-fullscreen" />
                         </Link>
                         <Link
-                          href={`/property/${listing.slug}`}
+                          href={getPropertyUrl(listing)}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Open in new tab"

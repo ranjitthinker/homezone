@@ -4,11 +4,19 @@ import Footer from "@/components/common/default-footer";
 import MobileMenu from "@/components/common/mobile-menu";
 import Form from "@/components/pages/contact/Form";
 import Link from "next/link";
+import { buildPageMetadata, fetchPageSeo, SITE_URL } from "@/utils/seo";
 
-export const metadata = {
-  title: "Contact Us || Home Zone Real Estate",
-  description: "Connect with Home Zone property consultants. Instant phone and WhatsApp support for verified residential and commercial properties.",
-};
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+export async function generateMetadata() {
+  const pageData = await fetchPageSeo("contact");
+  return buildPageMetadata(pageData, {
+    title: "Contact Us || Home Zone Real Estate",
+    description: "Connect with Home Zone property consultants. Instant phone and WhatsApp support for verified residential and commercial properties.",
+    canonical: `${SITE_URL}/contact`,
+  });
+}
 
 const Contact = () => {
   return (

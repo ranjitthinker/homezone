@@ -13,23 +13,23 @@ module.exports = [
   },
   {
     label: "Residential",
-    path: "/properties?category=residential",
+    path: "/properties/residential",
   },
   {
     label: "Commercial",
-    path: "/properties?category=commercial",
+    path: "/properties/commercial",
   },
   {
     label: "Apartments",
-    path: "/properties?category=apartment",
+    path: "/properties/apartment",
   },
   {
     label: "Villas",
-    path: "/properties?category=villa",
+    path: "/properties/villa",
   },
   {
     label: "Plots & Land",
-    path: "/properties?category=plot-land",
+    path: "/properties/plot-land",
   },
   {
     label: "Blog & Insights",

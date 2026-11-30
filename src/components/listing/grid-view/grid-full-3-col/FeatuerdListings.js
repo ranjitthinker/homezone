@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
+import { getPropertyUrl } from "@/utils/seo";
 
 const FALLBACK_IMAGE = '/images/listings/listing-single-slide1.jpg';
 
@@ -12,12 +13,12 @@ const FeaturedListings = ({ data, colstyle }) => {
   const [favorites, setFavorites] = useState({});
   const [compareList, setCompareList] = useState({});
 
-  const handleCardClick = (e, slug) => {
+  const handleCardClick = (e, property) => {
     // If user clicked an interactive child element, don't navigate card
     if (e.target.closest('button, a, input, select, textarea, .icons')) {
       return;
     }
-    router.push(`/property/${slug}`);
+    router.push(getPropertyUrl(property));
   };
 
   useEffect(() => {
@@ -91,10 +92,10 @@ const FeaturedListings = ({ data, colstyle }) => {
             <div
               className={`${colstyle ? "listing-style1 listCustom listing-type" : "listing-style1"} h-100`}
               style={{ cursor: 'pointer', transition: 'transform 0.25s ease, box-shadow 0.25s ease' }}
-              onClick={(e) => handleCardClick(e, listing.slug)}
+              onClick={(e) => handleCardClick(e, listing)}
             >
               <div className="list-thumb">
-                <Link href={`/property/${listing.slug}`} className="d-block w-100 h-100">
+                <Link href={getPropertyUrl(listing)} className="d-block w-100 h-100">
                   <Image
                     width={382}
                     height={248}
@@ -125,7 +126,7 @@ const FeaturedListings = ({ data, colstyle }) => {
 
               <div className="list-content">
                 <h6 className="list-title">
-                  <Link href={`/property/${listing.slug}`}>{listing.title}</Link>
+                  <Link href={getPropertyUrl(listing)}>{listing.title}</Link>
                 </h6>
 
                 <p className="list-text">

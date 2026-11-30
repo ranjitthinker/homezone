@@ -10,6 +10,7 @@ import apiService from '@/utils/api/apiService';
 import { API_URLS } from '@/utils/api/apiUrls';
 import AdvanceFilterModal from '@/components/common/advance-filter';
 import MainMenu from './MainMenu';
+import { getPropertyUrl } from '@/utils/seo';
 
 const DefaultHeader = () => {
   const [navbar, setNavbar] = useState(false);
@@ -658,7 +659,7 @@ const DefaultHeader = () => {
                       {suggestions.map((property) => (
                         <Link
                           key={property.id}
-                          href={`/property/${property.slug}`}
+                          href={getPropertyUrl(property)}
                           onClick={() => setShowSuggestions(false)}
                           className="drop-item"
                         >

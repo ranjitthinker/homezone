@@ -7,7 +7,8 @@ import { API_URLS } from '@/utils/api/apiUrls';
 import toast from 'react-hot-toast';
 
 const ReviewBoxForm = () => {
-  const propertyId = useParams().id;
+  const params = useParams();
+  const propertyId = params?.slug || params?.id;
 
   const [loading, setLoading] = useState(false);
   const [rating, setRating] = useState(null);

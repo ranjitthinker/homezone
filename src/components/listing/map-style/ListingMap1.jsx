@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import { getPropertyUrl } from "@/utils/seo";
 
 const FALLBACK = '/images/listings/listing-single-slide1.jpg';
 const DEFAULT_CENTER = [30.3398, 76.3869];
@@ -218,7 +219,7 @@ export default function ListingMap1({ properties = [] }) {
 
                 <div style={{ padding: '12px' }}>
                   <h6 style={{ fontSize: '13px', fontWeight: 700 }}>
-                    <Link href={`/property/${marker.slug}`}>
+                    <Link href={getPropertyUrl(marker)}>
                       {marker.title}
                     </Link>
                   </h6>

@@ -7,17 +7,18 @@ import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useEffect, useState } from 'react';
 import apiService from '@/utils/api/apiService';
+import { getPropertyUrl } from '@/utils/seo';
 
 const NearbySimilarProperty = ({ propertyId }) => {
   const router = useRouter();
   const [relatedProperties, setRelatedProperties] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const handleCardClick = (e, slug) => {
+  const handleCardClick = (e, property) => {
     if (e.target.closest('button, a, input, select, textarea, .icons')) {
       return;
     }
-    router.push(`/property/${slug}`);
+    router.push(getPropertyUrl(property));
   };
 
   useEffect(() => {
@@ -109,10 +110,10 @@ const NearbySimilarProperty = ({ propertyId }) => {
             <div
               className="listing-style1"
               style={{ cursor: 'pointer', transition: 'transform 0.25s ease, box-shadow 0.25s ease' }}
-              onClick={(e) => handleCardClick(e, property.slug || property.id)}
+              onClick={(e) => handleCardClick(e, property)}
             >
               <div className="list-thumb">
-                <Link href={`/property/${property.slug || property.id}`} className="d-block w-100 h-100">
+                <Link href={getPropertyUrl(property)} className="d-block w-100 h-100">
                   <Image
                     width={382}
                     height={248}
@@ -145,7 +146,7 @@ const NearbySimilarProperty = ({ propertyId }) => {
 
               <div className="list-content">
                 <h6 className="list-title">
-                  <Link href={`/property/${property.slug || property.id}`}>{property.title}</Link>
+                  <Link href={getPropertyUrl(property)}>{property.title}</Link>
                 </h6>
 
                 <p className="list-text">{getLocationText(property.location)}</p>

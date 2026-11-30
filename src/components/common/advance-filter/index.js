@@ -90,14 +90,16 @@ const AdvanceFilterModal = () => {
   const handleSearch = () => {
     closeModal();
     const params = new URLSearchParams();
-    if (selectedCategory?.value) params.set("category", selectedCategory.value);
     if (selectedLocation?.value) params.set("city", selectedLocation.value);
     if (propertyId.trim()) params.set("q", propertyId.trim());
     if (minSize) params.set("min_size", minSize);
     if (maxSize) params.set("max_size", maxSize);
 
+    const basePath = selectedCategory?.value
+      ? `/properties/${encodeURIComponent(selectedCategory.value)}`
+      : "/properties";
     const queryString = params.toString();
-    router.push(queryString ? `/properties?${queryString}` : "/properties");
+    router.push(queryString ? `${basePath}?${queryString}` : basePath);
   };
 
   return (

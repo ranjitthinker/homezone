@@ -8,6 +8,10 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Pricing Plans || Home Zone Real Estate",
+  description: "Choose the right property listing and promotion plan on Home Zone.",
+  alternates: {
+    canonical: "https://homzzone.com/pricing",
+  },
 };
 
 const PricingPlan = () => {

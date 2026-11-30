@@ -34,15 +34,20 @@ const PropertyType = ({ filterFunctions }) => {
       ? commercialOptions
       : allOptions;
 
+  const isAllChecked =
+    !filterFunctions?.propertyTypes?.length ||
+    (filterFunctions.propertyTypes.length === 1 &&
+      filterFunctions.propertyTypes[0].toLowerCase() === effectiveCategory);
+
   return (
     <>
       <label className="custom_checkbox">
         All
         <input
           type="checkbox"
-          checked={!filterFunctions?.propertyTypes.length}
+          checked={isAllChecked}
           onChange={() => {
-            filterFunctions?.setPropertyTypes([]);
+            filterFunctions?.setPropertyTypes(effectiveCategory ? [effectiveCategory] : []);
           }}
         />
         <span className="checkmark" />

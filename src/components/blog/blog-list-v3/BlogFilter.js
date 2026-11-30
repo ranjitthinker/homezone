@@ -164,7 +164,7 @@ const BlogFilter = () => {
               <div className="col-sm-6 col-lg-4 mb30" key={blog.id}>
                 <div className="blog-style1 h-100 d-flex flex-column shadow-xs rounded-3 overflow-hidden bg-white">
                   <div className="blog-img position-relative">
-                    <Link href={`/blogs/${blogSlug}`}>
+                    <Link href={`/blog/${blogSlug}`}>
                       <Image
                         width={386}
                         height={260}
@@ -192,7 +192,7 @@ const BlogFilter = () => {
                       </button>
                     </div>
                     <h6 className="title mt-2 flex-grow-1 fw600 fz17" style={{ lineHeight: "1.4" }}>
-                      <Link href={`/blogs/${blogSlug}`} className="hover-color text-dark text-decoration-none">
+                      <Link href={`/blog/${blogSlug}`} className="hover-color text-dark text-decoration-none">
                         {blogTitle}
                       </Link>
                     </h6>
@@ -205,7 +205,7 @@ const BlogFilter = () => {
                       <span className="fz13 text-muted">
                         <i className="far fa-user mr5" /> {blog.author_name || "Home Zone Editorial"}
                       </span>
-                      <Link href={`/blogs/${blogSlug}`} className="fz13 fw600 text-thm hover-color">
+                      <Link href={`/blog/${blogSlug}`} className="fz13 fw600 text-thm hover-color">
                         Read More <i className="fas fa-arrow-right ml5 fz11" />
                       </Link>
                     </div>

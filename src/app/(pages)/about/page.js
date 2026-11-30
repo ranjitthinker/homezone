@@ -3,13 +3,19 @@ import DefaultHeader from "@/components/common/DefaultHeader";
 import Footer from "@/components/common/default-footer";
 import MobileMenu from "@/components/common/mobile-menu";
 import AboutCompany from "@/components/pages/about/AboutCompany";
+import { buildPageMetadata, fetchPageSeo, SITE_URL } from "@/utils/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata = {
-  title: "About Us || Home Zone Real Estate",
-};
+export async function generateMetadata() {
+  const pageData = await fetchPageSeo("about");
+  return buildPageMetadata(pageData, {
+    title: "About Us || Home Zone Real Estate",
+    description: "Learn about Home Zone Real Estate — verified properties, transparent pricing, and legal documentation.",
+    canonical: `${SITE_URL}/about`,
+  });
+}
 
 const About = () => {
   return (

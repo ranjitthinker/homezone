@@ -8,7 +8,11 @@ import BreadcrumbBanner from "@/components/common/BreadcrumbBanner";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Faq || Home Zone Real Estate",
+  title: "FAQ || Home Zone Real Estate",
+  description: "Frequently asked questions about buying, selling, and renting properties on Home Zone.",
+  alternates: {
+    canonical: "https://homzzone.com/faq",
+  },
 };
 
 const Faq = () => {

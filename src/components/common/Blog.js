@@ -68,7 +68,7 @@ const Blog = ({ excludeId = null, limit = 3 }) => {
       {blogs.map((blog, idx) => {
         const blogImage = blog.featured_image || blog.image || `/images/blog/blog-${(idx % 12) + 1}.jpg`;
         const blogTitle = blog.title || 'Real Estate Trends & Analysis';
-        const blogLink = `/blogs/${blog.slug || blog.id}`;
+        const blogLink = `/blog/${blog.slug || blog.id}`;
         const categoryName = blog.category?.name || blog.category || blog.tag || 'Market Insights';
 
         let monthStr = 'Oct';

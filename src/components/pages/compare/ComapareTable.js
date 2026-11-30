@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import apiService from "@/utils/api/apiService";
 import { API_URLS } from "@/utils/api/apiUrls";
+import { getPropertyUrl } from "@/utils/seo";
 
 const FALLBACK_IMG = "/images/listings/compare-1.jpg";
 
@@ -180,7 +181,7 @@ const ComapareTable = () => {
                         {isCommercial ? "Commercial" : "Residential"}
                       </span>
                       <h6 className="fz15 fw700 mb-1">
-                        <Link href={`/property/${item.slug}`} className="text-dark">
+                        <Link href={getPropertyUrl(item)} className="text-dark">
                           {item.title}
                         </Link>
                       </h6>
@@ -278,7 +279,7 @@ const ComapareTable = () => {
                 return (
                   <td key={i}>
                     <Link
-                      href={`/property/${prop.slug}`}
+                      href={getPropertyUrl(prop)}
                       className="ud-btn btn-white w-100 py-1 text-center"
                       style={{ fontSize: "12px", borderRadius: "20px" }}
                     >

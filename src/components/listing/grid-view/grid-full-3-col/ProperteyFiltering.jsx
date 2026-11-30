@@ -1,6 +1,7 @@
 'use client'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import ListingSidebar from '../../sidebar'
 import AdvanceFilterModal from '@/components/common/advance-filter-two'
 import TopFilterBar from './TopFilterBar'
@@ -8,15 +9,16 @@ import FeaturedListings from './FeatuerdListings'
 import PaginationTwo from "../../PaginationTwo"
 import apiService from '@/utils/api/apiService'
 import { API_URLS } from '@/utils/api/apiUrls'
+import { getPropertyCategoryLabel } from '@/utils/seo';
 
-export default function ProperteyFiltering() {
+export default function ProperteyFiltering({ initialCategory = '', pageData = null }) {
   const router       = useRouter();
   const searchParams = useSearchParams();                         // ✅ read URL params
   const cityFromUrl  = searchParams.get('city') || searchParams.get('city_id') || ''; // ✅ get ?city=7 or ?city_id=7
   const searchQuery  = searchParams.get('q') || '';              // ✅ get ?q=Luxury
 
-  // ✅ Read category / listed_in from URL params
-  const categoryParam = searchParams.get('category') || searchParams.get('property_category_id') || searchParams.get('propertyType') || searchParams.get('type') || '';
+  // ✅ Read category / listed_in from route segment or URL params
+  const categoryParam = initialCategory || searchParams.get('category') || searchParams.get('property_category_id') || searchParams.get('propertyType') || searchParams.get('type') || '';
   const listedInParam = searchParams.get('listed_in') || '';
   const isCategoryInListedIn = ['commercial', 'residential'].includes((listedInParam || '').toLowerCase());
   const effectiveCategory = (categoryParam || (isCategoryInListedIn ? listedInParam : '')).toLowerCase();
@@ -103,7 +105,7 @@ export default function ProperteyFiltering() {
 
   const resetFilter = () => {
     setListingStatus('');
-    setPropertyTypes([]);
+    setPropertyTypes(initialCategory ? [initialCategory.toLowerCase()] : []);
     setPriceRange([0, 100000]);
     setBedrooms(0);
     setBathroms(0);
@@ -114,7 +116,7 @@ export default function ProperteyFiltering() {
     setCategories([]);
     setCurrentSortingOption('');
     setPageNumber(1);
-    router.replace('/properties');
+    router.replace(initialCategory ? `/properties/${initialCategory.toLowerCase()}` : '/properties');
   };
 
   const filterFunctions = {
@@ -176,18 +178,22 @@ export default function ProperteyFiltering() {
     : 0;
 
   const currentCategoryTitle =
-    effectiveCategory === 'residential'
+    pageData?.hero_title ||
+    (effectiveCategory === 'residential'
       ? 'Residential Properties & Luxury Flats for Sale in Patiala'
       : effectiveCategory === 'commercial'
       ? 'Commercial Properties, Showrooms & Retail Spaces in Patiala'
-      : 'Explore Properties';
+      : effectiveCategory
+      ? `${getPropertyCategoryLabel(effectiveCategory)} Properties`
+      : 'Explore Properties');
 
   const currentCategoryDesc =
-    effectiveCategory === 'residential'
+    pageData?.hero_subtitle ||
+    (effectiveCategory === 'residential'
       ? 'Browse RERA-approved 3 BHK apartments, gated residential homes, and modern flats in prime locations like Urban Estate and Bahadurgarh, Patiala.'
       : effectiveCategory === 'commercial'
       ? 'Explore high-footfall commercial shops, double-height showrooms, and prime retail spaces on Patiala–Rajpura Road and across Patiala.'
-      : 'Find your dream property and commercial investment opportunities.';
+      : 'Find your dream property and commercial investment opportunities.');
 
   const pageContentTrac = [
     (pageNumber - 1) * 9 + 1,
@@ -199,9 +205,37 @@ export default function ProperteyFiltering() {
     <section className="pb90 bgc-f7" style={{ paddingTop: '100px' }}>
       <div className="container">
 
+        {/* SEO Breadcrumb Trail */}
+        <nav aria-label="breadcrumb" className="mb-2 pt10">
+          <ol className="breadcrumb mb-0 fz13">
+            <li className="breadcrumb-item">
+              <Link href="/" className="text-muted text-decoration-none">Home</Link>
+            </li>
+            {effectiveCategory ? (
+              <>
+                <li className="breadcrumb-item">
+                  <Link href="/properties" className="text-muted text-decoration-none">Properties</Link>
+                </li>
+                <li className="breadcrumb-item active text-dark fw600" aria-current="page">
+                  {getPropertyCategoryLabel(effectiveCategory)}
+                </li>
+              </>
+            ) : (
+              <li className="breadcrumb-item active text-dark fw600" aria-current="page">
+                Properties
+              </li>
+            )}
+          </ol>
+        </nav>
+
         {/* Clean Header Bar with Title & Mobile Filter Trigger */}
-        <div className="row align-items-center justify-content-between mb25 pt10">
+        <div className="row align-items-center justify-content-between mb25 pt-1">
           <div className="col-md-9 col-12">
+            {pageData?.hero_badge && (
+              <span className="badge bg-danger text-white px-3 py-1 mb-2 fw600" style={{ borderRadius: '20px', fontSize: '11px' }}>
+                {pageData.hero_badge}
+              </span>
+            )}
             <h1 className="title fz28 fw700 mb-1" style={{ color: '#181a20' }}>
               {currentCategoryTitle}
             </h1>

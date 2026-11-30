@@ -26,8 +26,10 @@ export const metadata = {
   description:
     'Discover your perfect home with Home Zone, your ultimate real estate destination. Explore a wide range of properties, from cozy apartments to luxurious villas, all tailored to your needs and lifestyle. Start your journey to finding your dream home today!',
   keywords: 'Home Zone, Real Estate, Property, Search, Buy, Sell, Rent, Home, Apartment, Villa, Home Zone Real Estate',
-  robots: 'index, follow',
-  canonical: 'https://www.homezone.com/',
+  robots: 'noindex, follow',
+  alternates: {
+    canonical: 'https://homzzone.com/',
+  },
 };
 
 const Home_V4 = async () => {

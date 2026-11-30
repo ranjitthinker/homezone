@@ -1,6 +1,7 @@
 import listings from "@/data/listings";
 import Image from "next/image";
 import Link from "next/link";
+import { getPropertyUrl } from "@/utils/seo";
 
 const FeaturedListings = ({data,colstyle}) => {
   return (
@@ -40,7 +41,7 @@ const FeaturedListings = ({data,colstyle}) => {
             </div>
             <div className="list-content">
               <h6 className="list-title">
-                <Link href={`/property/${listing.slug}`}>{listing.title}</Link>
+                <Link href={getPropertyUrl(listing)}>{listing.title}</Link>
               </h6>
 
               <div className="d-flex justify-content-between align-items-center">
