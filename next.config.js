@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   sassOptions: {
     quietDeps: true,
     silenceDeprecations: ["mixed-decls", "legacy-js-api", "import", "slash-div", "global-builtin"],
