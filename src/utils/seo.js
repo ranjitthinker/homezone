@@ -244,3 +244,15 @@ export function buildPageMetadata(pageData, fallback = {}) {
     },
   };
 }
+
+export function formatCmsContent(rawContent = '') {
+  const text = String(rawContent || '').trim();
+  if (!text) return '';
+  if (/<[a-z][\s\S]*>/i.test(text)) {
+    return text;
+  }
+  return text
+    .split(/\r?\n\s*\r?\n/)
+    .map((para) => `<p>${para.replace(/\r?\n/g, '<br />')}</p>`)
+    .join('');
+}

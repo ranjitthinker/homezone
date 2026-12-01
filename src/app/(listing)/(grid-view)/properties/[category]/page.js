@@ -7,6 +7,7 @@ import {
   buildPageMetadata,
   fetchCategoryBySlug,
   fetchPageSeo,
+  formatCmsContent,
   getPropertyCategoryLabel,
   SITE_URL,
 } from "@/utils/seo";
@@ -94,7 +95,7 @@ export default async function PropertyCategoryPage(props) {
           <div className="container">
             <div
               className="cms-seo-content"
-              dangerouslySetInnerHTML={{ __html: pageData.content }}
+              dangerouslySetInnerHTML={{ __html: formatCmsContent(pageData.content) }}
             />
           </div>
         </section>

@@ -4,7 +4,7 @@ import MobileMenu from '@/components/common/mobile-menu';
 import CallToActions from '@/components/common/CallToActions';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { buildPageMetadata, fetchPageSeo, SITE_URL } from '@/utils/seo';
+import { buildPageMetadata, fetchPageSeo, formatCmsContent, SITE_URL } from '@/utils/seo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -79,7 +79,7 @@ export default async function DynamicCmsPage(props) {
               <div
                 className="cms-page-body"
                 style={{ lineHeight: '1.8', color: '#333' }}
-                dangerouslySetInnerHTML={{ __html: pageData.content }}
+                dangerouslySetInnerHTML={{ __html: formatCmsContent(pageData.content) }}
               />
             )}
           </div>

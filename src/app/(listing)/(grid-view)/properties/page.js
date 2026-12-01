@@ -4,7 +4,7 @@ import MobileMenu from "@/components/common/mobile-menu";
 import ProperteyFiltering from "@/components/listing/grid-view/grid-full-3-col/ProperteyFiltering";
 import React, { Suspense } from "react";
 import { permanentRedirect } from "next/navigation";
-import { buildPageMetadata, fetchPageSeo, SITE_URL } from "@/utils/seo";
+import { buildPageMetadata, fetchPageSeo, formatCmsContent, SITE_URL } from "@/utils/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -95,7 +95,7 @@ const GridFull3Col = async (props) => {
           <div className="container">
             <div
               className="cms-seo-content"
-              dangerouslySetInnerHTML={{ __html: pageData.content }}
+              dangerouslySetInnerHTML={{ __html: formatCmsContent(pageData.content) }}
             />
           </div>
         </section>
