@@ -4,7 +4,7 @@ import Footer from "@/components/common/default-footer";
 import MobileMenu from "@/components/common/mobile-menu";
 import Form from "@/components/pages/contact/Form";
 import Link from "next/link";
-import { buildPageMetadata, fetchPageSeo, SITE_URL } from "@/utils/seo";
+import { buildPageMetadata, fetchPageSeo, formatCmsContent, SITE_URL } from "@/utils/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -18,7 +18,9 @@ export async function generateMetadata() {
   });
 }
 
-const Contact = () => {
+const Contact = async () => {
+  const pageData = await fetchPageSeo("contact");
+
   return (
     <>
       {/* Main Header Nav */}
@@ -44,13 +46,13 @@ const Contact = () => {
                   fontSize: '13px',
                 }}
               >
-                DIRECT SUPPORT
+                {pageData?.hero_badge || 'DIRECT SUPPORT'}
               </span>
-              <h2 className="title fz32 fw700 mb-2" style={{ color: '#181a20' }}>
-                Contact Home Zone Real Estate
-              </h2>
+              <h1 className="title fz32 fw700 mb-2" style={{ color: '#181a20' }}>
+                {pageData?.hero_title || 'Contact Home Zone Real Estate'}
+              </h1>
               <p className="text text-muted fz15 mb-0">
-                Have questions about our residential or commercial properties? Connect directly with our dedicated advisory team.
+                {pageData?.hero_subtitle || 'Have questions about our residential or commercial properties? Connect directly with our dedicated advisory team.'}
               </p>
             </div>
           </div>
@@ -256,6 +258,18 @@ const Contact = () => {
         </div>
       </section>
       {/* End Contact Form & Direct Connect Section */}
+
+      {pageData?.content && (
+        <section className="py-5 bg-white border-top">
+          <div className="container">
+            <div
+              className="cms-seo-content"
+              style={{ lineHeight: '1.8', color: '#333' }}
+              dangerouslySetInnerHTML={{ __html: formatCmsContent(pageData.content) }}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Our CTA */}
       <CallToActions />

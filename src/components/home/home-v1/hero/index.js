@@ -6,17 +6,24 @@ import HeroContent from './HeroContent';
 import { useSettings } from '@/context/SettingsProvider';
 import Image from 'next/image';
 
-const Hero = () => {
+const Hero = ({ pageData = null }) => {
   const settings = useSettings();
 
   const heroBanner =
-    settings?.data?.find((item) => item.key === 'Hero_banner')?.value || '/images/home/home-1.jpg';
+    pageData?.banner_image ||
+    settings?.data?.find((item) => item.key === 'Hero_banner')?.value ||
+    '/images/home/home-1.jpg';
+
+  const heroBadge =
+    pageData?.hero_badge || 'Trusted Real Estate Platform';
 
   const heroTitle =
+    pageData?.hero_title ||
     settings?.data?.find((item) => item.key === 'Hero_banner_title')?.value ||
     'Find Your Dream Home with Home Zone';
 
   const heroSubtitle =
+    pageData?.hero_subtitle ||
     settings?.data?.find((item) => item.key === 'Hero_banner_subtitle')?.value ||
     'Discover a wide range of verified properties tailored to your needs and lifestyle.';
 
@@ -39,7 +46,7 @@ const Hero = () => {
             <div className="row">
               <div className="col-xl-11 mx-auto">
                 <div className="inner-banner-style1 text-center">
-                  <h6 className="hero-sub-title animate-up-1">Trusted Real Estate Platform</h6>
+                  <h6 className="hero-sub-title animate-up-1">{heroBadge}</h6>
 
                   <h1 className="hero-title animate-up-2 text-white fz45">{heroTitle}</h1>
 

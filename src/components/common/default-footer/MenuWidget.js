@@ -1,7 +1,29 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import apiService from "@/utils/api/apiService";
 
 const MenuWidget = () => {
+  const [customPages, setCustomPages] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    apiService
+      .get("/pages")
+      .then((res) => {
+        if (!mounted) return;
+        const pages = res?.data?.data || [];
+        const extras = pages.filter(
+          (p) => p?.is_active && p?.page_type === "custom" && p?.slug
+        );
+        setCustomPages(extras);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const menuSections = [
     {
       title: "Property Categories",
@@ -27,8 +49,11 @@ const MenuWidget = () => {
       title: "Discover & Support",
       links: [
         { label: "Browse Properties", href: "/properties" },
+        ...customPages.map((p) => ({
+          label: p.title,
+          href: p.frontend_path || `/${p.slug}`,
+        })),
         { label: "Head Office & Support", href: "/contact" },
-        { label: "Get Directions", href: "/contact" },
       ],
     },
   ];

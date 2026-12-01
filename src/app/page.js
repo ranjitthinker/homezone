@@ -17,10 +17,11 @@ export async function generateMetadata() {
   });
 }
 
-export default function MainRoot() {
+export default async function MainRoot() {
+  const pageData = await fetchPageSeo('home');
   return (
     <Wrapper>
-      <Home_V4 />
+      <Home_V4 pageData={pageData} />
     </Wrapper>
   );
 }

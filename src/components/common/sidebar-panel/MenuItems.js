@@ -2,12 +2,29 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import apiService from '@/utils/api/apiService';
 
 function MenuItemsContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentCategory = (searchParams?.get('category') || searchParams?.get('listed_in') || '').toLowerCase();
+  const [customPages, setCustomPages] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    apiService
+      .get('/pages')
+      .then((res) => {
+        if (!mounted) return;
+        const pages = res?.data?.data || [];
+        setCustomPages(pages.filter((p) => p?.is_active && p?.page_type === 'custom' && p?.slug));
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleLinkClick = () => {
     if (typeof window === 'undefined') return;
@@ -164,6 +181,39 @@ function MenuItemsContent() {
           })}
         </div>
       </div>
+
+      {customPages.length > 0 && (
+        <div className="pt-3 mt-3 border-top">
+          <p className="fz12 text-uppercase text-muted fw-bold letter-spacing-1 mb-2 px-4" style={{ letterSpacing: '1px' }}>
+            Explore Pages
+          </p>
+          <ul className="navbar-nav">
+            {customPages.map((p) => {
+              const href = p.frontend_path || `/${p.slug}`;
+              const isActive = pathname === href;
+              return (
+                <li className="nav-item" key={p.id || p.slug}>
+                  <Link
+                    className={`nav-link d-flex align-items-center ${isActive ? 'text-thm fw-bold' : ''}`}
+                    href={href}
+                    data-bs-dismiss="offcanvas"
+                    onClick={handleLinkClick}
+                    style={{
+                      padding: '10px 28px',
+                      borderLeft: isActive ? '3px solid #eb6753' : '3px solid transparent',
+                      background: isActive ? 'rgba(235, 103, 83, 0.08)' : 'transparent',
+                      fontSize: '14px',
+                    }}
+                  >
+                    <i className="fas fa-file-alt me-3" style={{ width: '20px', textAlign: 'center', color: isActive ? '#eb6753' : '#6c757d', fontSize: '14px' }} />
+                    <span>{p.title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

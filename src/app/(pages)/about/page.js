@@ -3,7 +3,7 @@ import DefaultHeader from "@/components/common/DefaultHeader";
 import Footer from "@/components/common/default-footer";
 import MobileMenu from "@/components/common/mobile-menu";
 import AboutCompany from "@/components/pages/about/AboutCompany";
-import { buildPageMetadata, fetchPageSeo, SITE_URL } from "@/utils/seo";
+import { buildPageMetadata, fetchPageSeo, formatCmsContent, SITE_URL } from "@/utils/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -17,7 +17,9 @@ export async function generateMetadata() {
   });
 }
 
-const About = () => {
+const About = async () => {
+  const pageData = await fetchPageSeo("about");
+
   return (
     <>
       {/* Main Header Nav */}
@@ -30,6 +32,18 @@ const About = () => {
 
       {/* About Section: Left Side Image & Right Side Content about Company */}
       <AboutCompany />
+
+      {pageData?.content && (
+        <section className="py-5 bg-white border-top">
+          <div className="container">
+            <div
+              className="cms-seo-content"
+              style={{ lineHeight: "1.8", color: "#333" }}
+              dangerouslySetInnerHTML={{ __html: formatCmsContent(pageData.content) }}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Our CTA */}
       <CallToActions />

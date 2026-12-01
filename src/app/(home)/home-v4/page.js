@@ -19,7 +19,7 @@ import FeaturedHomes from '@/components/home/home-v7/FeaturedHomes';
 import InqueryForm from '@/components/home/home-v7/InqueryForm';
 import Image from 'next/image';
 import 'swiper/swiper-bundle.css';
-import { useSettings } from '@/context/SettingsProvider';
+import { formatCmsContent } from '@/utils/seo';
 
 export const metadata = {
   title: 'Home Zone - Find Your Dream Home with Home Zone - Your Ultimate Real Estate Destination',
@@ -32,14 +32,7 @@ export const metadata = {
   },
 };
 
-const Home_V4 = async () => {
-  // ✅ Correct
-  // const response = await apiService.get('settings');
-  // const settings = response.data; // Axios puts data here directly
-
-  //
-  // ✅ Correct
-
+const Home_V4 = async ({ pageData = null } = {}) => {
   return (
     <>
       {/* Main Header Nav */}
@@ -55,7 +48,7 @@ const Home_V4 = async () => {
 
       {/* Home Banner Style V1 */}
 
-      <Hero />
+      <Hero pageData={pageData} />
 
       {/* Explore property-city */}
       <section className="pb40-md pb90">
@@ -292,6 +285,19 @@ const Home_V4 = async () => {
       </section>
 
       {/* Our CTA removed */}
+
+      {/* CMS SEO Content (if set in Admin -> Pages -> Home) */}
+      {pageData?.content && (
+        <section className="py-5 bg-white border-top">
+          <div className="container">
+            <div
+              className="cms-seo-content"
+              style={{ lineHeight: '1.8', color: '#333' }}
+              dangerouslySetInnerHTML={{ __html: formatCmsContent(pageData.content) }}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Start Our Footer */}
       <section className="footer-style1 pt60 pb-0">
